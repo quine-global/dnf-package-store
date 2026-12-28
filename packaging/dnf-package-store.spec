@@ -12,7 +12,7 @@ Name:           dnf-package-store
 Version:        %{version_}
 Release:        %{release_}%{?dist}
 Summary:        Browse DNF packages and try them out with transient installs
-License:        LicenseRef-Not-Specified
+License:        Apache-2.0
 URL:            https://forge.in.quineglobal.com/quine-global/dnf-package-store
 ExclusiveArch:  x86_64 aarch64
 
@@ -28,6 +28,8 @@ installing packages transiently (dnf install --transient), so test installs
 disappear on reboot. pkg-history lists the system's rpm-ostree deployments.
 
 %install
+# %%license is read from the build directory, not the checkout.
+cp -p %{srcdir}/LICENSE .
 mkdir -p %{buildroot}%{_libexecdir}/%{name} %{buildroot}%{_bindir}
 cp -a %{bundle}/. %{buildroot}%{_libexecdir}/%{name}/
 # Next to the executable, where the app looks for pkg-history (lib/main.dart).
@@ -48,6 +50,7 @@ DESKTOP
 desktop-file-validate %{buildroot}%{_datadir}/applications/com.ironmagma.dnf_package_store.desktop
 
 %files
+%license LICENSE
 %{_libexecdir}/%{name}
 %{_bindir}/%{name}
 %{_bindir}/pkg-history
